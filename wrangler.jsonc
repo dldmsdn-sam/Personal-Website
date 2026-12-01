@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "website-visits",
-      "database_id": "REPLACE_WITH_DATABASE_ID",
+      "database_id": "69a16d0b-8e90-4a0b-a319-271e4734737f",
       "migrations_dir": "migrations"
     }
   ],
