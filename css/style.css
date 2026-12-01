@@ -428,6 +428,28 @@ body.post .pager { max-width: none; }
   opacity: 0.55;
   margin: 1.5rem 0 0;
   padding-bottom: 1.75rem;
+}
+
+.pdf-actions {
+  text-align: right;
+  margin: 0 0 0.75rem;
+  font: 500 0.8125rem var(--grotesk);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pdf-actions a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.pdf-document {
+  display: block;
+  width: 100%;
+  height: min(78vh, 56rem);
+  border: 1px solid var(--faint);
+  background: #fff;
   border-bottom: 1px solid var(--faint);
 }
 

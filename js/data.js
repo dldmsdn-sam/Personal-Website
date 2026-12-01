@@ -33,36 +33,23 @@ window.SITE = {
   shuffle: true,
   photos: [
     "images/home/01.jpg",
-    "images/home/02.jpg",
-    "images/home/04.jpg",
     "images/home/05.jpg",
-    "images/home/06.jpg",
     "images/home/09.jpg",
-    "images/home/10.jpg",
     "images/home/12.jpg",
     "images/home/13.jpg",
     "images/home/14.jpg",
     "images/home/15.jpg",
-    "images/home/16.jpg",
     "images/home/17.jpg",
     "images/home/18.jpg",
-    "images/home/19.jpg",
     "images/home/20.jpg",
-    "images/home/21.jpg",
     "images/home/22.jpg",
-    "images/home/24.jpg",
-    "images/home/25.jpg",
     "images/home/26.jpg",
-    "images/home/27.jpg",
     "images/home/28.jpg",
     "images/home/29.jpg",
-    "images/home/30.jpg",
     "images/home/31.jpg",
     "images/home/32.jpg",
     "images/home/33.jpg",
-    "images/home/34.jpg",
     "images/home/35.jpg",
-    "images/home/37.jpg",
     "images/home/38.jpg",
     "images/home/39.jpg",
     "images/home/40.jpg",
@@ -70,9 +57,13 @@ window.SITE = {
     "images/home/42.jpg",
     "images/home/43.jpg",
     "images/home/44.jpg",
-    "images/home/45.jpg",
-    "images/home/46.jpg",
-    "images/home/pool-hall.jpeg",
+    "images/home/47.jpg",
+    "images/home/48.jpg",
+    "images/home/49.jpg",
+    "images/home/50.jpg",
+    "images/home/51.jpg",
+    "images/home/52.jpg",
+    "images/home/53.jpg",
   ],
 };
 
@@ -969,6 +960,38 @@ window.ENTRIES = [
         <li id="fn6">&ldquo;Global price of LNG, Asia.&rdquo; <em>FRED Economic Data</em>, Federal Reserve
         Bank of St. Louis, 2025. <a href="#fnref6" class="fn-back" aria-label="Back to text">&#8617;</a></li>
       </ol>
+    `,
+  },
+  {
+    id: "american-transportation-networks",
+    type: "writing",
+    category: "academic",
+    title: "American Transportation Networks: The Spatial Fix and Flow of Capital",
+    subtitle: "A final research paper for ANTH 372: Cultures of Capitalism",
+    byline: "Samuel Lee",
+    date: "2025-05-07",
+    summary: "An analysis of the decline of American passenger rail, the creation of Amtrak, and the shifting flow of capital between rail and automobile transportation.",
+    tags: ["writing", "student", "transportation", "capitalism", "urbanism"],
+    reader: true,
+    body: `
+      <p class="pdf-actions"><a href="pdfs/american-transportation-networks.pdf" target="_blank" rel="noopener">Open PDF ↗</a></p>
+      <iframe class="pdf-document" src="pdfs/american-transportation-networks.pdf" title="American Transportation Networks: The Spatial Fix and Flow of Capital"></iframe>
+    `,
+  },
+  {
+    id: "urban-transportation-justice-new-york-city",
+    type: "writing",
+    category: "academic",
+    title: "An Ethnography of Urban Transportation Justice in New York City",
+    subtitle: "Senior Honors Thesis in Anthropology, Rice University",
+    byline: "Samuel Lee",
+    date: "2025-04-18",
+    summary: "An ethnographic study of transportation justice in New York City, examining how Manhattan-centered investment, uneven transit access, and fiscal constraints shape mobility across the region.",
+    tags: ["writing", "student", "anthropology", "transportation", "urbanism", "mobility justice"],
+    reader: true,
+    body: `
+      <p class="pdf-actions"><a href="pdfs/department-senior-honors-thesis.pdf" target="_blank" rel="noopener">Open PDF ↗</a></p>
+      <iframe class="pdf-document" src="pdfs/department-senior-honors-thesis.pdf" title="An Ethnography of Urban Transportation Justice in New York City"></iframe>
     `,
   },
   {

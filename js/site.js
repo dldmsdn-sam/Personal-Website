@@ -214,7 +214,11 @@
       };
 
       const groupKeys = byDate(groups, Object.keys(groups));
+      const groupPriority = (name) => (name === TYPES.writing ? 0 : name === "Books" ? 1 : 2);
       groupKeys.sort((a, b) => {
+        const priorityDifference = groupPriority(a) - groupPriority(b);
+        if (priorityDifference) return priorityDifference;
+        if (groupPriority(a) < 2) return 0;
         if (a === TYPES.link) return 1;
         if (b === TYPES.link) return -1;
         return 0;
