@@ -26,22 +26,22 @@ Open `index.html` in a browser. To test on your phone over wifi, run
 
 ## Publishing
 
-Hosted on Cloudflare as a Worker with static assets (`wrangler.jsonc`). The Worker in
-`src/worker.js` serves the pages and logs each HTML view to D1. The logger needs Node.js.
+Hosted on Cloudflare Pages (project `dldmsdn`). Pushing to `main` deploys it.
 
-## Visit logging (one-time setup)
+## Visit logging
 
-```
-npm install -g wrangler && wrangler login
-wrangler d1 create website-visits          # copy the database_id into wrangler.jsonc
-wrangler d1 migrations apply website-visits --remote
-wrangler secret put IP_SALT                # any long random string
-wrangler deploy
-```
+`functions/_middleware.js` runs on every request and writes each HTML page view to the D1
+database `website-visits` (id `69a16d0b-8e90-4a0b-a319-271e4734737f`, table `visits` from
+`migrations/0001_create_visits.sql`). It needs two settings in the Cloudflare dashboard,
+under Workers & Pages > dldmsdn > Settings:
 
-Read the log with the queries in `queries.sql`:
-`wrangler d1 execute website-visits --remote --file=queries.sql`
+- Bindings > Add > D1 database: variable name `DB`, database `website-visits`
+- Variables and secrets > Add: `IP_SALT` (secret), any long random string
 
-Tag each application's link so you can tell visits apart: `yoursite.com/?s=yale`.
-Add school network names to `src/institutions.js` as they show up in the "unmatched education networks" query.
-# Personal-Website
+Add both for Production, then redeploy.
+
+Read the log with the queries in `queries.sql`.
+
+Tag each application's link so you can tell visits apart: `yoursite.com/?src=yale`.
+Add school network names to `functions/_institutions.js` as they show up in the
+"unmatched education networks" query.

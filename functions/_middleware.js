@@ -1,18 +1,14 @@
-import { matchInstitution } from "./institutions.js";
+import { matchInstitution } from "./_institutions.js";
 
 const BOT = /bot|crawl|spider|slurp|preview|monitor|curl|wget|python-requests|headless|facebookexternalhit|slack|whatsapp|telegram/i;
 
-export default {
-  async fetch(request, env, ctx) {
-    const response = await env.ASSETS.fetch(request);
-    if (isPageView(request, response)) {
-      ctx.waitUntil(
-        logVisit(request, env).catch((err) => console.error("visit log failed", err)),
-      );
-    }
-    return response;
-  },
-};
+export async function onRequest({ request, env, next, waitUntil }) {
+  const response = await next();
+  if (isPageView(request, response)) {
+    waitUntil(logVisit(request, env).catch((err) => console.error("visit log failed", err)));
+  }
+  return response;
+}
 
 function isPageView(request, response) {
   return (

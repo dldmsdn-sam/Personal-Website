@@ -1,5 +1,3 @@
--- Run with: npx wrangler d1 execute website-visits --remote --file=queries.sql
--- (or paste one query at a time with --command "...")
 
 -- Latest human visits
 SELECT ts, path, city, country, as_org, institution, source
@@ -10,7 +8,7 @@ SELECT institution, COUNT(*) AS views, COUNT(DISTINCT ip_hash) AS visitors, MAX(
 FROM visits WHERE institution IS NOT NULL AND is_bot = 0
 GROUP BY institution ORDER BY last_seen DESC;
 
--- Any education network not on your list (add these to src/institutions.js)
+-- Any education network not on your list (add these to functions/_institutions.js)
 SELECT as_org, city, country, COUNT(*) AS views
 FROM visits WHERE is_education = 1 AND institution IS NULL AND is_bot = 0
 GROUP BY as_org, city, country ORDER BY views DESC;
