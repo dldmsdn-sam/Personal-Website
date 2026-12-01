@@ -1,0 +1,21 @@
+{
+  // Keep "name" identical to your existing Cloudflare project so this deploys over it.
+  "name": "website",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    // Run the Worker for pages, but let static files skip it.
+    "run_worker_first": ["/*", "!/images/*", "!/css/*", "!/js/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "website-visits",
+      "database_id": "REPLACE_WITH_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

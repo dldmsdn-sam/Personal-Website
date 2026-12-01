@@ -26,7 +26,22 @@ Open `index.html` in a browser. To test on your phone over wifi, run
 
 ## Publishing
 
-Any static host works. Two easy options:
-- **Netlify Drop**: drag this folder onto app.netlify.com/drop.
-- **GitHub Pages**: push to a repo and enable Pages in its settings.
+Hosted on Cloudflare as a Worker with static assets (`wrangler.jsonc`). The Worker in
+`src/worker.js` serves the pages and logs each HTML view to D1. The logger needs Node.js.
+
+## Visit logging (one-time setup)
+
+```
+npm install -g wrangler && wrangler login
+wrangler d1 create website-visits          # copy the database_id into wrangler.jsonc
+wrangler d1 migrations apply website-visits --remote
+wrangler secret put IP_SALT                # any long random string
+wrangler deploy
+```
+
+Read the log with the queries in `queries.sql`:
+`wrangler d1 execute website-visits --remote --file=queries.sql`
+
+Tag each application's link so you can tell visits apart: `yoursite.com/?s=yale`.
+Add school network names to `src/institutions.js` as they show up in the "unmatched education networks" query.
 # Personal-Website
