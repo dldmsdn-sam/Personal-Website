@@ -369,6 +369,16 @@ window.ENTRIES = [
     url: "https://www.linkedin.com/in/dldmsdn/",
   },
   {
+    id: "nyc-urban-fellows-2025-2026",
+    type: "link",
+    category: "academic",
+    title: "NYC Urban Fellows, Class of 2025–2026",
+    date: "2025-09-01",
+    tags: ["professional", "urban fellows"],
+    thumb: "images/projects/nyc-edc-logo.png",
+    url: "https://www.nyc.gov/site/dcas/employment/urban-fellows-class-of-2025-2026.page",
+  },
+  {
     id: "vsco-gallery",
     type: "link",
     category: "creative",
@@ -405,6 +415,27 @@ window.ENTRIES = [
     featured: true,
     image: "images/projects/independence-heights.jpg",
     url: "https://storymaps.arcgis.com/stories/2dc269dc2e064688a89e8145438d4c36",
+  },
+  {
+    id: "nycedc-faa-eipp",
+    type: "project",
+    category: "academic",
+    title: "NYCEDC: FAA eIPP",
+    date: "2026-12-01",
+    thumb: "images/projects/nycedc-faa-eipp.png",
+    body: `
+      <div class="nycedc-project-layout">
+        <div class="nycedc-project-copy">
+          <p>The Federal Aviation Administration's Electric Vertical Takeoff and Landing and Advanced Air Mobility Pilot Program (eIPP) is an initiative to kickstart the advanced air mobility industry in the United States. Led by NYCEDC, the New York–New Jersey region submitted a competitive bid to become a host site for the pilot program. Developed in partnership with leading private-sector firms, nonprofit organizations, and public agencies, the NY/NJ application was one of eight selected nationwide. Working directly with Philip Weissman, then Director of Aviation, I co-authored the eIPP application that NYCEDC submitted to the FAA. The effort brought together a coalition of more than 35 members and was driven by a three-person NYCEDC aviation team. Beyond drafting, I helped conduct the research and the qualitative and quantitative analysis behind our arguments, and I wrote the application's economic impact section, which made the case for why bringing advanced air mobility to New York makes economic sense. I also engaged with stakeholders and partner firms across the coalition to gather their input, align their contributions, and strengthen the final submission. The region's selection in March 2026 was followed by Joby Aviation's eVTOL demonstration flights between JFK and Downtown Skyport in April.</p>
+          <p>Advanced air mobility is now beginning to take off in New York. The region's selection and Joby Aviation's demonstration flights show how the work we did at NYCEDC, alongside our partners across the coalition, helped move the eIPP from application to real-world progress.</p>
+        </div>
+        <nav class="nycedc-project-links" aria-label="Related coverage">
+          <a href="https://edc.nyc/press-release/nycedc-joby-aviation-partners-hold-evtol-demonstration-flights-nyc" target="_blank" rel="noopener">Read the NYCEDC press release ↗</a>
+          <a href="https://www.nytimes.com/2026/06/02/nyregion/electric-air-taxi-airport.html" target="_blank" rel="noopener">Read The New York Times coverage ↗</a>
+          <a href="https://www.jobyaviation.com/news/joby-brings-electric-air-taxis-to-new-york-city-in-week-long-flight-campaign" target="_blank" rel="noopener">Read Joby Aviation's coverage ↗</a>
+        </nav>
+      </div>
+    `,
   },
   {
     id: "princeton-junior-summer-institute-2024",
