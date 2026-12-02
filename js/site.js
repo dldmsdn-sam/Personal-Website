@@ -55,10 +55,11 @@
   const HOLD = 5000; // time between photos; the fade length lives in the CSS
   const FADE = 2000;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const load = (src) =>
+  const load = (src, fetchPriority = "low") =>
     new Promise((resolve) => {
       const img = new Image();
       img.alt = "";
+      img.fetchPriority = fetchPriority;
       img.onload = img.onerror = () => resolve(img);
       img.src = src;
     });
@@ -112,7 +113,7 @@
     const draw = makeDeck(photos);
     let current = null;
     let card = draw();
-    let next = load(card.src);
+    let next = load(card.src, "high");
     for (;;) {
       const img = await next;
       const shown = card;
@@ -133,11 +134,11 @@
   }
 
   // ── Archive: thumbnail grid by year, with filters ──────────
-  function tile(e) {
+  function tile(e, imageAttributes = () => 'loading="lazy"') {
     const thumb = e.thumb || e.image;
     return `<li><a href="${esc(href(e))}"${linkAttrs(e)}>
       <div class="thumb">${
-        thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : `<span class="thumb-text">${esc(e.title)}</span>`
+        thumb ? `<img src="${esc(thumb)}" alt="" ${imageAttributes()}>` : `<span class="thumb-text">${esc(e.title)}</span>`
       }</div>
       <p class="t-title">${esc(e.title)}${arrow(e)}</p>
       <p class="t-meta">${e.date.slice(0, 4)}</p>
@@ -170,6 +171,15 @@
           (!q || [e.title, e.summary, ...(e.tags || [])].join(" ").toLowerCase().includes(q))
       );
       $("#count").textContent = `${list.length} ${list.length === 1 ? "entry" : "entries"}`;
+      let firstArchiveImage = true;
+      const archiveImageAttributes = () => {
+        if (firstArchiveImage) {
+          firstArchiveImage = false;
+          return 'loading="lazy" fetchpriority="high"';
+        }
+        return 'loading="lazy"';
+      };
+      const archiveTile = (e) => tile(e, archiveImageAttributes);
 
       // Group by `section` when an entry has one (e.g. "Modeling"), otherwise
       // by its type (Project/Writing/Media/External Link). Within a section,
@@ -187,7 +197,7 @@
             ${[...items, ...items].map((e) => `
               <article class="book-card">
                 <a href="${esc(href(e))}"${linkAttrs(e)}>
-                  <div class="book-cover">${e.thumb || e.image ? `<img src="${esc(e.thumb || e.image)}" alt="${esc(e.title)} cover">` : `<span class="book-cover-placeholder">${esc(e.title)}<span>${esc(e.author || "")}</span></span>`}</div>
+                  <div class="book-cover">${e.thumb || e.image ? `<img src="${esc(e.thumb || e.image)}" alt="${esc(e.title)} cover" ${archiveImageAttributes()}>` : `<span class="book-cover-placeholder">${esc(e.title)}<span>${esc(e.author || "")}</span></span>`}</div>
                   <div class="book-details">
                     <h3>${esc(e.title)}</h3>
                     ${e.subtitle ? `<p class="book-subtitle">${esc(e.subtitle)}</p>` : ""}
@@ -206,9 +216,9 @@
         const subs = {};
         items.forEach((e) => e.subsection && (subs[e.subsection] ||= []).push(e));
         return `
-          ${plain.length ? `<ul class="grid">${plain.map(tile).join("")}</ul>` : ""}
+          ${plain.length ? `<ul class="grid">${plain.map(archiveTile).join("")}</ul>` : ""}
           ${byDate(subs, Object.keys(subs))
-            .map((s) => `<h3 class="subgroup-label">${esc(s)}</h3><ul class="grid">${subs[s].map(tile).join("")}</ul>`)
+            .map((s) => `<h3 class="subgroup-label">${esc(s)}</h3><ul class="grid">${subs[s].map(archiveTile).join("")}</ul>`)
             .join("")}
         `;
       };
@@ -296,8 +306,8 @@
     document.title = `${e.title} — ${SITE.name}`;
     const newer = entries[i - 1];
     const older = entries[i + 1];
-    const figure = (src, caption) =>
-      `<figure><img src="${esc(src)}" alt="${esc(caption || "")}">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`;
+    const figure = (src, caption, firstVisible = false) =>
+      `<figure><img src="${esc(src)}" alt="${esc(caption || "")}" ${firstVisible ? 'fetchpriority="high"' : 'loading="lazy"'}>${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`;
 
     // A "post" entry (reader: true) reads like the original publication:
     // white page, Georgia serif, a subtitle and byline row instead of the
@@ -328,8 +338,8 @@
     // For projects, the cover photo is also a shortcut to the live site.
     const cover = e.image
       ? topVisit
-        ? `<figure><a class="cover-link" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(e.title)} ↗"><img src="${esc(e.image)}" alt="${esc(e.caption || "")}"></a>${e.caption ? `<figcaption>${esc(e.caption)}</figcaption>` : ""}</figure>`
-        : figure(e.image, e.caption)
+        ? `<figure><a class="cover-link" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(e.title)} ↗"><img src="${esc(e.image)}" alt="${esc(e.caption || "")}" fetchpriority="high"></a>${e.caption ? `<figcaption>${esc(e.caption)}</figcaption>` : ""}</figure>`
+        : figure(e.image, e.caption, true)
       : "";
 
     // A "folder" entry (has `children`) shows those entries as tiles here,
